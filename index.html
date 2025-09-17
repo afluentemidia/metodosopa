@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método SOPA - Inteligência Financeira para o seu Negócio</title>
+    <link rel="icon" href="https://via.placeholder.com/32/D35E37/FFFFFF?text=S" type="image/png">
+    <style>
+        /* --- Importação das Fontes da Marca (Marcellus e Lato) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Marcellus&display=swap');
+
+        /* --- Paleta de Cores da Marca SOPA (do PDF) --- */
+        :root {
+            --cor-clareza: #FFF9E9;     /* Fundo Principal */
+            --cor-grana: #323E3C;       /* Textos e Títulos Escuros */
+            --cor-maturidade: #912C46;  /* Destaques e Fundos Secundários */
+            --cor-bom-humor: #D35E37;   /* Botões e Chamadas de Ação (CTA) */
+            --cor-riqueza: #FDCD61;     /* Detalhes e Ícones */
+            --cor-cuidado: #785DA8;     /* Detalhes Secundários */
+            --cor-branca: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif; /* Fonte para textos corridos */
+            background-color: var(--cor-clareza);
+            color: var(--cor-grana);
+            line-height: 1.7;
+            overflow-x: hidden; /* Evita scroll horizontal por animações */
+        }
+
+        /* --- Estrutura e Contêineres --- */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            padding: 80px 0; /* Aumenta o padding vertical das seções */
+            text-align: center;
+            position: relative; /* Para animções */
+            overflow: hidden; /* Para garantir que as animações não transbordem */
+        }
+
+        section:nth-child(even) {
+            background-color: var(--cor-branca);
+        }
+
+        /* --- Títulos e Textos (Tipografia da Marca) --- */
+        h1, h2, h3 {
+            font-family: 'Marcellus', serif; /* Fonte para títulos */
+            color: var(--cor-grana);
+            margin-bottom: 20px;
+            text-transform: uppercase; /* Títulos sempre em maiúsculas */
+        }
+
+        h1 {
+            font-size: 2.5rem; /* Título principal ajustado */
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2rem; /* Títulos de seção ajustados */
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            color: var(--cor-maturidade);
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Botão de Chamada para Ação (CTA) --- */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--cor-bom-humor);
+            color: var(--cor-branca);
+            padding: 15px 40px;
+            border-radius: 5px;
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            background-color: #b9512f; /* Tom mais escuro de "Bom Humor" */
+        }
+
+        /* --- Animação Geral (fade-in ao scroll) --- */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            transition-delay: var(--delay, 0s); /* Para atrasar a animação de elementos sequenciais */
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* --- Seções Específicas --- */
+
+        /* Hero (Topo) */
+        .hero {
+            background-color: var(--cor-maturidade);
+            color: var(--cor-clareza);
+            padding-top: 100px;
+            padding-bottom: 60px;
+            text-align: center; /* ADICIONADO: Centraliza o texto do header */
+        }
+        .hero h1, .hero p {
+            color: var(--cor-clareza);
+        }
+        .hero .subtitulo {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        /* Seção do Vídeo */
+        #video-section {
+            background-color: var(--cor-grana);
+            padding: 80px 0;
+        }
+        .video-wrapper {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #000;
+            aspect-ratio: 16 / 9;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Dores */
+        .dores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            text-align: left;
+            margin-top: 40px;
+        }
+        .dor-card {
+            background: var(--cor-branca);
+            padding: 25px;
+            border-left: 5px solid var(--cor-bom-humor);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .dor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .dor-card h4 {
+            font-family: 'Marcellus', serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            color: var(--cor-grana);
+            margin-bottom: 10px;
+        }
+
+        /* Situação "Você já viu?" */
+        .situacao-lista {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+        .situacao-lista li {
+            font-size: 1.1rem;
+            padding: 10px 0;
+            border-bottom: 1px dashed #e0e0e0;
+            position: relative;
+            padding-left: 35px;
+        }
+        .situacao-lista li:last-child {
+            border-bottom: none;
+        }
+        .situacao-lista li::before {
+            content: '✓';
+            font-family: 'Marcellus', serif;
+            color: var(--cor-bom-humor);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        /* Método SOPA */
+        .sopa-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+        .sopa-etapa {
+            background: var(--cor-branca);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--cor-cuidado);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .sopa-etapa:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .sopa-etapa .letra {
+            font-family: 'Marcellus', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--cor-cuidado);
+            margin-bottom: 10px;
+        }
+        .sopa-etapa h4 {
+            font-size: 1.3rem;
+            margin: 10px 0;
+            color: var(--cor-grana);
+        }
+
+        /* Sobre a Ivana */
+        #autora img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--cor-maturidade);
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        #autora p {
+            max-width: 600px;
+        }
+
+        /* Conteúdo e Bônus */
+        .conteudo-grid {
+            display: flex;
+            gap: 40px;
+            text-align: left;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .conteudo-coluna {
+            flex: 1;
+            min-width: 300px;
+            max-width: 450px;
+        }
+        .conteudo-coluna h3 {
+            text-align: center;
+        }
+        .lista-check {
+            list-style: none;
+            padding-left: 0;
+        }
+        .lista-check li {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            position: relative;
+            padding-left: 30px;
+        }
+        .lista-check li::before {
+            content: '';
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            background-color: var(--cor-riqueza);
+            border-radius: 50%;
+            margin-right: 15px;
+            flex-shrink: 0;
+            position: absolute;
+            left: 0;
+            top: 5px;
+        }
+        .bonus-box {
+            background: var(--cor-branca);
+            border: 2px solid var(--cor-bom-humor);
+            padding: 30px;
+            border-radius: 10px;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Rodapé */
+        footer {
+            background: var(--cor-grana);
+            color: var(--cor-clareza);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        footer p {
+            color: var(--cor-clareza);
+            margin: 0;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade Básica */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.8rem; }
+            h3 { font-size: 1.2rem; }
+            .hero { padding-top: 80px; }
+            .container { padding: 30px 15px; }
+            section { padding: 60px 0; }
+            .conteudo-coluna { min-width: unset; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container animate-on-scroll">
+            <h1>O futuro de uma empresa depende de alguém assumir o controle</h1>
+            <p class="subtitulo">Conheça as chaves que podem mudar sua forma de enxergar o dinheiro e colocar a empresa de volta nos trilhos.</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="video-section">
+            <div class="container animate-on-scroll" style="--delay: 0.2s;">
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=K4T_6mGvP2u-uK-Y" title="Vídeo de Apresentação" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section id="chamada-inicial">
+            <div class="container animate-on-scroll" style="--delay: 0.4s;">
+                 <h2>Não jogue mais energia e tempo tentando adivinhar números.</h2>
+                 <p>Invista na SOPA, organize o financeiro e transforme qualquer operação confusa em clareza.</p>
+                 <a href="https://pay.cakto.com.br/i8vmbe2_523379" class="cta-button" style="margin-top: 20px;">Quero organizar o financeiro</a>
+            </div>
+        </section>
+
+        <section id="dores">
+            <div class="container">
+                <h2 class="animate-on-scroll">Você já viu isso acontecer?</h2>
+                <ul class="situacao-lista animate-on-scroll" style="--delay: 0.2s;">
+                    <li>Sempre se faz “do mesmo jeito”, porque sempre funcionou — até deixar de funcionar.</li>
+                    <li>Quando alguém mais novo sugere algo, vem a resposta: “relaxa, eu dou um jeito.”</li>
+                    <li>Só que o “jeito” virou um acúmulo de dívidas, decisões atrasadas e noites sem dormir.</li>
+                    <li>E quando finalmente aceitam mudar, parece tarde demais.</li>
+                </ul>
+                <p class="animate-on-scroll" style="--delay: 0.4s; font-family: 'Marcellus', serif; font-size: 1.5rem; color: var(--cor-grana); margin-top: 30px;">Mas não é tarde demais.</p>
+
+                <h2 class="animate-on-scroll" style="margin-top: 60px; --delay: 0.6s;">As dores que você conhece de perto:</h2>
+                <div class="dores-grid">
+                    <div class="dor-card animate-on-scroll" style="--delay: 0.7s;">
+                        <h4>Resistência</h4>
+                        <p>A empresa insiste em repetir fórmulas antigas que já não funcionam.</p>
+                    </div>
+                    <div class="dor-card animate-on-scroll" style="--delay: 0.8s;">
+                        <h4>Vergonha alheia</h4>
+                        <p>Perceber que nem o básico da gestão financeira está sendo feito.</p>
+                    </div>
+                    <div class="dor-card animate-on-scroll" style="--delay: 0.9s;">
+                        <h4>Preocupação constante</h4>
+                        <p>Medo de que o negócio que sustenta a família quebre de vez.</p>
+                    </div>
+                    <div class="dor-card animate-on-scroll" style="--delay: 1.0s;">
+                        <h4>Falta de clareza</h4>
+                        <p>Muitos conteúdos são técnicos demais e não dão um passo a passo prático.</p>
+                    </div>
+                    <div class="dor-card animate-on-scroll" style="--delay: 1.1s;">
+                        <h4>Impotência</h4>
+                        <p>Ver a situação se enrolar, sem saber como agir de verdade.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="problema">
+            <div class="container animate-on-scroll">
+                <h2>O erro foi previsível</h2>
+                <p>Mercado instável. Governo mudando regras. Bancos pressionando. Mas nada disso é novidade.</p>
+                <p style="font-size: 1.5rem; font-family: 'Marcellus', serif; color: var(--cor-bom-humor);">O problema não foi a crise em si. O problema foi não ter método.</p>
+                <p>E é aqui que a SOPA muda tudo: ela devolve o controle.</p>
+            </div>
+        </section>
+
+        <section id="metodo-sopa">
+            <div class="container">
+                <h2 class="animate-on-scroll">É por isso que eu criei o Método SOPA</h2>
+                <p class="animate-on-scroll" style="--delay: 0.2s;">Um sistema em 4 etapas que traduz a confusão financeira em clareza:</p>
+                <div class="sopa-container">
+                    <div class="sopa-etapa animate-on-scroll" style="--delay: 0.3s;">
+                        <div class="letra">S</div>
+                        <h4>Segurança</h4>
+                        <p>Separar, centralizar e criar uma base sólida.</p>
+                    </div>
+                    <div class="sopa-etapa animate-on-scroll" style="--delay: 0.4s;">
+                        <div class="letra">O</div>
+                        <h4>Organização</h4>
+                        <p>Enxergar de verdade para onde o dinheiro vai.</p>
+                    </div>
+                    <div class="sopa-etapa animate-on-scroll" style="--delay: 0.5s;">
+                        <div class="letra">P</div>
+                        <h4>Planejamento</h4>
+                        <p>Definir metas claras, criar reserva, evitar crises.</p>
+                    </div>
+                    <div class="sopa-etapa animate-on-scroll" style="--delay: 0.6s;">
+                        <div class="letra">A</div>
+                        <h4>Acompanhamento</h4>
+                        <p>Manter o controle dia após dia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="autora">
+            <div class="container">
+                <img src="https://res.cloudinary.com/dqo7iski0/image/upload/v1757608963/IMG_0358-Editar_gtvox0.jpg" alt="Foto de Ivana Krutinsky" class="animate-on-scroll">
+                <h2 class="animate-on-scroll" style="--delay: 0.2s;">Por que ouvir a Ivana Krutinsky?</h2>
+                <p class="animate-on-scroll" style="--delay: 0.3s;">“Aquela história do vídeo é a minha história, e eu cansei de tentar fazer difícil e técnico, então sim, eu inventei uma fórmula mágica, uma <strong>MATEMÁGICA</strong> que funciona!”</p>
+                <p class="animate-on-scroll" style="--delay: 0.4s;">Foi assim que, com uma planilha antiga, um caderno e algumas ideias que pareciam óbvias, consegui virar a chave. Não só de outras famílias empreendedoras, mas da minha própria.</p>
+            </div>
+        </section>
+
+        <section id="conteudo">
+            <div class="container">
+                <h2 class="animate-on-scroll">O que você recebe com o SOPA:</h2>
+                <div class="conteudo-grid">
+                    <div class="conteudo-coluna animate-on-scroll" style="--delay: 0.2s;">
+                        <h3>Conteúdo Principal</h3>
+                        <ul class="lista-check">
+                            <li>20 aulas práticas para organizar o financeiro</li>
+                            <li>Checklist de organização completa</li>
+                            <li>Prompt de IA para diagnóstico de risco</li>
+                            <li>Guia de separação e centralização de contas</li>
+                            <li>Tabela interativa de Excel</li>
+                            <li>Opção digital para imprimir e preencher</li>
+                        </ul>
+                    </div>
+                    <div class="conteudo-coluna animate-on-scroll" style="--delay: 0.4s;">
+                        <div class="bonus-box">
+                            <h3>Bônus Exclusivos</h3>
+                            <ul class="lista-check">
+                                <li>Manual do MEI</li>
+                                <li>Roteiro semanal de gestão financeira</li>
+                                <li>Aula extra: Como usar o cartão de crédito</li>
+                                <li>Aula extra: Precificação</li>
+                                <li>Calendário de 30 dias de prompts prontos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta-final" style="background-color: var(--cor-maturidade);">
+            <div class="container animate-on-scroll">
+                <h2 style="color:var(--cor-clareza)">Não é sorte. É método.</h2>
+                <p style="color:var(--cor-clareza); opacity: 0.9;">Com o SOPA, você finalmente tem como mostrar que existe uma maneira melhor. Chega de brigar ou implorar por mudança. É hora de aplicar as ferramentas certas.</p>
+                <h3 style="color:var(--cor-clareza)">Transforme o caos em controle.</h3>
+                <a href="https://pay.cakto.com.br/i8vmbe2_523379" class="cta-button" style="margin-top: 20px;">Quero o Método SOPA Agora</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Método SOPA &copy; 2025 - Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const animateElements = document.querySelectorAll('.animate-on-scroll');
+
+            const observerOptions = {
+                root: null, /* viewport */
+                rootMargin: '0px',
+                threshold: 0.2 /* 20% do elemento visível */
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); /* Para a animação ocorrer apenas uma vez */
+                    }
+                });
+            }, observerOptions);
+
+            animateElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+
+</body>
+</html>
